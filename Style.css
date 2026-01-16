@@ -1,0 +1,386 @@
+/* Reset et styles de base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arial", sans-serif;
+}
+
+body {
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Navigation */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.2rem 2.5%;
+  background-color: #000000;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+.logo img {
+  height: clamp(30px, 5vw, 50px); /* Entre 30px et 50px selon l'écran */
+  width: auto;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #d45b2a;
+}
+
+.cover {
+  height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("image/travail.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding-top: 60px; /* Compensation pour la navbar fixe */
+}
+.btn {
+  color: white;
+  padding: 10px 0;
+  font-size: 1.1rem;
+  text-decoration: none;
+  position: relative;
+  display: inline-block;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #d45b2a;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s;
+}
+
+.btn:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+/* Sections */
+section {
+  padding: 5rem 10%;
+}
+
+.about {
+  background: #f9f9f9;
+  text-align: center;
+}
+
+.about h2 {
+  margin-bottom: 1.5rem;
+  font-size: 2.5rem;
+  color: #030303;
+}
+
+.about p {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+/* Actions */
+.actions {
+  text-align: center;
+}
+
+.actions h2 {
+  margin-bottom: 3rem;
+  font-size: 2.5rem;
+  color: #000000;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.action-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.action-card:hover {
+  transform: translateY(-10px);
+}
+
+.action-card i {
+  font-size: 3rem;
+  color: #d45b2a;
+  margin-bottom: 1.5rem;
+}
+
+.action-card h3 {
+  margin-bottom: 1rem;
+  color: #d45b2a;
+}
+
+/* Footer */
+footer {
+  background: #242424;
+  color: white;
+  padding: 3rem 0 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10%;
+  margin-bottom: 2rem;
+}
+
+.footer-section h3 {
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+}
+
+/* Style minimal élégant */
+.address-link {
+  color: #2c3e50;
+  text-decoration: none;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.address-link:hover {
+  color: #d45b2a;
+  text-decoration: underline;
+}
+
+.address-link i {
+  color: #d45b2a;
+  font-size: 1.2em;
+}
+
+/* Style carte de visite */
+.address-card {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  margin: 10px 0;
+}
+
+.mini-address {
+  color: #d45b2a;
+  font-size: 1.2rem;
+  padding: 5px;
+  display: inline-block;
+  transition: transform 0.3s;
+}
+.mini-address:hover {
+  transform: scale(1.2);
+  color: #d45b2a;
+}
+
+.footer-section p {
+  margin-bottom: 0.5rem;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 1.5rem;
+  margin-right: 1rem;
+  transition: color 0.3s;
+}
+
+.social-icons a:hover {
+  color: #d45b2a;
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 1.5rem;
+  background: #000000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+  }
+
+  .cover-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .cover-content p {
+    font-size: 1.2rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-section {
+    margin-bottom: 2rem;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: sans-serif;
+  background: #ffffff;
+}
+* {
+  outline: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+/* Base Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+/* Logo */
+.logo img {
+  height: 40px;
+}
+
+/* Menu Desktop (visible par défaut) */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #fff; /* Rouge Zânat */
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #d45b2a; /* Orange Zânat */
+}
+
+/* Menu Burger (caché par défaut) */
+.menu-toggle {
+  display: none;
+}
+
+.burger-btn {
+  display: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+}
+
+.burger-line {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background: #d45b2a;
+  border-radius: 3px;
+  transition: all 0.3s ease; /* Orange Zânat */
+}
+
+
+/* Styles Responsive (Mobile) */
+@media screen and (max-width: 768px) {
+  /* Cache le menu desktop */
+  .nav-links {
+    position: fixed;
+    top: 50px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    background: black;
+    flex-direction: column;
+    align-items: center;
+    justify-content: top;
+    gap: 3rem;
+    transform: translateX(100%);
+    transition: transform 0.5s ease;
+  }
+
+  /* Affiche le bouton burger */
+  .burger-btn {
+    display: flex;
+  }
+
+  /* Animation quand le menu est ouvert */
+  .menu-toggle:checked ~ .nav-links {
+    transform: translateX(0);
+  }
+
+  /* Animation des lignes du burger */
+  .menu-toggle:checked + .burger-btn .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .menu-toggle:checked + .burger-btn .burger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle:checked + .burger-btn .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+}
+@media screen and (max-width: 768px) {
+  .nav-links:target {
+    transform: translateX(100%);
+  }
+}

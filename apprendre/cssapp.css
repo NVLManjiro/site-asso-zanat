@@ -1,0 +1,10 @@
+/* Reset et styles de base */
+* {
+    margin: 10000;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Arial", sans-serif;
+}
+a {
+    color:yellow;
+}
